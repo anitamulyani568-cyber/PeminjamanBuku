@@ -1,0 +1,60 @@
+/* Compact Admin Borrowings Table */
+.admin-borrowings-table .table {
+    font-size: 0.875rem;
+}
+
+.admin-borrowings-table .table th,
+.admin-borrowings-table .table td {
+    padding: 0.5rem 0.75rem;
+    vertical-align: middle;
+}
+
+.admin-borrowings-table .table td:nth-child(1),
+.admin-borrowings-table .table td:nth-child(2) {
+    max-width: 150px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.admin-borrowings-table .btn-sm {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+}
+
+@media (max-width: 768px) {
+    .admin-borrowings-table .table-responsive {
+        font-size: 0.8rem;
+    }
+    
+    .admin-borrowings-table .btn-sm {
+        padding: 0.2rem 0.4rem;
+        font-size: 0.7rem;
+    }
+}
+
+/* Custom Pagination with Maroon Theme */
+.pagination-custom .page-link {
+    color: var(--maroon-700, #8a2431);
+    border-color: var(--maroon-200, #f8e9ec);
+    background-color: white;
+}
+
+.pagination-custom .page-link:hover {
+    color: white;
+    background-color: var(--maroon-800, #6b1f28);
+    border-color: var(--maroon-800, #6b1f28);
+}
+
+.pagination-custom .page-item.active .page-link {
+    background-color: var(--maroon-700, #8a2431);
+    border-color: var(--maroon-700, #8a2431);
+    color: white;
+}
+
+.pagination-custom .page-item.disabled .page-link {
+    color: var(--maroon-400, #d9a5ad);
+    background-color: #f8f9fa;
+    border-color: #dee2e6;
+}
+

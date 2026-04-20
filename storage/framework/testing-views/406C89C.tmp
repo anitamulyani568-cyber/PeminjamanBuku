@@ -1,0 +1,73 @@
+<?php $__env->startSection('title', 'Buku Dipinjam'); ?>
+
+<?php $__env->startSection('content'); ?>
+<div class="card">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h1 class="h3 mb-1">Buku Dipinjam</h1>
+                <p class="text-muted mb-0">Daftar buku yang sudah disetujui admin dan masih aktif kamu pinjam.</p>
+            </div>
+            <a href="<?php echo e(route('user.books.index')); ?>" class="btn btn-outline-primary">Cari Buku</a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Buku</th>
+                        <th>Pinjam</th>
+                        <th>Jatuh Tempo</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php $__empty_1 = true; $__currentLoopData = $borrowings; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $borrowing): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
+                        <tr>
+                            <td>
+                                <strong><?php echo e($borrowing->book->title); ?></strong>
+                                <div class="text-muted small"><?php echo e($borrowing->book->author); ?></div>
+                            </td>
+                            <td><?php echo e($borrowing->borrow_date?->format('d M Y')); ?></td>
+                            <td>
+                                <?php echo e($borrowing->return_date?->format('d M Y')); ?>
+
+                                <?php if($borrowing->isOverdue()): ?>
+                                    <div class="small text-danger fw-semibold">Terlambat</div>
+                                <?php else: ?>
+                                    <div class="small text-muted"><?php echo e($borrowing->getRemainingDays()); ?> hari tersisa</div>
+                                <?php endif; ?>
+                            </td>
+                            <td>
+                                <?php if($borrowing->isOverdue()): ?>
+                                    <span class="badge text-bg-danger">Terlambat</span>
+                                <?php else: ?>
+                                    <span class="badge text-bg-primary">Sedang Dipinjam</span>
+                                <?php endif; ?>
+                            </td>
+                            <td>
+                                <form method="POST" action="<?php echo e(route('user.borrowings.request-return', $borrowing)); ?>" class="d-inline">
+                                    <?php echo csrf_field(); ?>
+                                    <input type="hidden" name="return_date" value="<?php echo e(now()->format('Y-m-d')); ?>">
+                                    <button class="btn btn-sm btn-warning">Ajukan Pengembalian</button>
+                                </form>
+                            </td>
+                        </tr>
+                    <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>
+                        <tr>
+                            <td colspan="5" class="text-center text-muted py-4">Belum ada buku yang sedang dipinjam.</td>
+                        </tr>
+                    <?php endif; ?>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <?php echo $__env->make('partials.custom-pagination', ['paginator' => $borrowings, 'itemLabel' => 'peminjaman'], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
+</div>
+<?php $__env->stopSection(); ?>
+
+<?php echo $__env->make('layouts.app', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\laragon\www\PeminjamanBukuNita\resources\views/user/borrowings/index.blade.php ENDPATH**/ ?>
