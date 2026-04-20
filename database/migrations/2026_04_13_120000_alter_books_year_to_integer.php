@@ -1,25 +1,17 @@
 <?php
 
 use Illuminate\Database\Migrations\Migration;
-use Illuminate\Support\Facades\DB;
 
 return new class extends Migration
 {
     public function up(): void
     {
-        if (DB::getDriverName() === 'sqlite') {
-            return;
-        }
-
-        DB::statement('ALTER TABLE books MODIFY year INT NULL');
+        // No-op: the base books table already defines `year` as integer.
+        // Leaving this migration empty keeps fresh PostgreSQL deploys safe.
     }
 
     public function down(): void
     {
-        if (DB::getDriverName() === 'sqlite') {
-            return;
-        }
-
-        DB::statement('ALTER TABLE books MODIFY year YEAR NULL');
+        // No-op for the same reason as up().
     }
 };
